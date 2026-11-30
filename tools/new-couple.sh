@@ -20,6 +20,7 @@ for f in index.html rsvp.html; do
   sed -e "s#$ORIG_API#window.WEDDING_API='$API'#" \
       -e "s/wedding-ori-yuval-v1/wedding-$SLUG-v1/g" \
       -e "s/אורי/$N1/g" -e "s/יובל/$N2/g" \
+      -e 's/בקשו מפז הרשאת עורך/בקשו ממי ששלח לכם את הקישור הרשאת עורך/' \
       -e 's#<meta charset="utf-8">#<meta charset="utf-8"><meta name="robots" content="noindex">#' \
       "$f" > "$SLUG/$f"
 done
