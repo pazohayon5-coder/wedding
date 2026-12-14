@@ -117,6 +117,10 @@ section{padding:60px 0}
 
 /* price + form */
 .offer{display:grid;gap:18px;align-items:start}
+.offer form{order:-1}
+#f{scroll-margin-top:16px}
+.more h3{margin-top:0}
+.skip{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font:15px var(--f-body);text-decoration:underline;cursor:pointer}
 .price{background:var(--sage);border-radius:28px;padding:28px}
 .price .tag{display:inline-block;background:#fff;color:var(--sage-ink);font-weight:500;border-radius:999px;padding:3px 14px;font-size:14px}
 .price .amt{font:200 52px/1.2 var(--f-script);margin:14px 0 8px;color:var(--sage-ink)}
@@ -163,6 +167,7 @@ footer{padding:34px 0 96px;text-align:center;color:var(--muted);font-size:14px;b
   .feat{grid-column:span 2}
   .feat:nth-child(1),.feat:nth-child(2){grid-column:span 3}
   .offer{grid-template-columns:.9fr 1.1fr}
+  .offer form{order:0}
   .sticky{display:none}
   footer{padding-bottom:34px}
 }
@@ -177,10 +182,10 @@ footer{padding:34px 0 96px;text-align:center;color:var(--muted);font-size:14px;b
       <h1>מתכננים חתונה, <em>בלי האקסל.</em></h1>
       <p class="lead">רשימת המוזמנים, אישורי ההגעה בוואטסאפ, הספקים והתקציב. הכל במקום אחד, מהטלפון, לשניכם ביחד.</p>
       <div class="ctas">
-        <a class="btn" href="#join" data-ev="cta_hero">אני רוצה גישה מוקדמת</a>
-        <a class="btn ghost" href="#features">מה יש בפנים?</a>
+        <a class="btn" href="#f" data-ev="cta_hero">נסו שבועיים בחינם</a>
+        <a class="btn ghost" href="demo/" target="_blank" rel="noopener" data-ev="demo_hero">לראות דמו</a>
       </div>
-      <p class="note">שבועיים ראשונים בחינם, הכל פתוח. בלי התחייבות.</p>
+      <p class="note">רק שם וטלפון. בלי כרטיס אשראי, בלי התחייבות.</p>
     </div>
     <div class="phone" aria-hidden="true">
       <div class="screen">
@@ -264,7 +269,7 @@ footer{padding:34px 0 96px;text-align:center;color:var(--muted);font-size:14px;b
 
   <section class="how">
     <div class="wrap">
-      <div class="sec-title"><span class="eyebrow">שלושה צעדים</span><h2>איך זה עובד</h2><p>שלוש דקות ואתם בפנים.</p></div>
+      <div class="sec-title"><span class="eyebrow">שלושה צעדים</span><h2>איך זה עובד</h2><p>שלוש דקות ואתם בפנים. רוצים להציץ קודם? <a href="demo/" target="_blank" rel="noopener" data-ev="demo_how">לראות דמו עם נתונים לדוגמה</a></p></div>
       <div class="steps">
         <div class="step"><b>נרשמים לגישה מוקדמת</b><span>משאירים שם וטלפון, בלי תשלום.</span></div>
         <div class="step"><b>מקבלים קישור אישי</b><span>אתר פרטי לחתונה שלכם, עם קוד כניסה רק לכם.</span></div>
@@ -284,7 +289,7 @@ footer{padding:34px 0 96px;text-align:center;color:var(--muted);font-size:14px;b
 
   <section id="join">
     <div class="wrap">
-      <div class="sec-title"><span class="eyebrow">גישה מוקדמת</span><h2>הצטרפו לגישה המוקדמת</h2><p>הזוגות הראשונים מקבלים מחיר מוזל, ועוזרים לנו להחליט מה עוד להוסיף.</p></div>
+      <div class="sec-title"><span class="eyebrow">גישה מוקדמת</span><h2>מתחילים בחינם</h2><p>הזוגות הראשונים מקבלים מחיר מוזל, ועוזרים לנו להחליט מה עוד להוסיף.</p></div>
       <div class="offer">
         <div class="price">
           <span class="tag">גישה מוקדמת</span>
@@ -300,8 +305,8 @@ footer{padding:34px 0 96px;text-align:center;color:var(--muted);font-size:14px;b
 
         <form class="card" id="f" novalidate>
           <div id="formBody">
-            <h3>שמרו לי מקום</h3>
-            <p class="sub">לא גובים כלום עכשיו. נשלח לכם הודעה בוואטסאפ כשנפתח.</p>
+            <h3>נסו שבועיים בחינם</h3>
+            <p class="sub">לא גובים כלום. נשלח לכם קישור אישי בוואטסאפ כשהאתר שלכם מוכן.</p>
 
             <label for="name">שם</label>
             <input id="name" name="name" autocomplete="name" required maxlength="80" placeholder="למשל: נועה">
@@ -309,8 +314,17 @@ footer{padding:34px 0 96px;text-align:center;color:var(--muted);font-size:14px;b
             <label for="phone">טלפון לוואטסאפ</label>
             <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="050-0000000" dir="ltr" style="text-align:right">
 
+            <button class="btn" type="submit" id="go">שמרו לי מקום</button>
+            <div class="msg" id="msg" role="alert"></div>
+            <p class="fine">נשתמש בפרטים רק כדי לשלוח לכם את הקישור.</p>
+          </div>
+
+          <div class="more" id="more" hidden>
+            <h3>נרשמתם! 🎉</h3>
+            <p class="sub">עוד שאלה או שתיים כדי שנכין לכם את האתר. לא חובה.</p>
+
             <label for="when">מתי החתונה?</label>
-            <select id="when" name="when" required>
+            <select id="when" name="when">
               <option value="">בחרו</option>
               <option>עד 3 חודשים</option>
               <option>3 עד 6 חודשים</option>
@@ -319,7 +333,7 @@ footer{padding:34px 0 96px;text-align:center;color:var(--muted);font-size:14px;b
               <option>עוד לא קבענו תאריך</option>
             </select>
 
-            <label for="guests">כמה מוזמנים בערך? <span class="opt">(לא חובה)</span></label>
+            <label for="guests">כמה מוזמנים בערך?</label>
             <select id="guests" name="guests">
               <option value="">בחרו</option>
               <option>עד 30</option><option>30 עד 150</option><option>150 עד 300</option><option>300 עד 500</option><option>יותר מ-500</option><option>עוד לא יודעים</option>
@@ -334,14 +348,14 @@ footer{padding:34px 0 96px;text-align:center;color:var(--muted);font-size:14px;b
               <input type="checkbox" id="p5" value="סידורי הושבה"><label for="p5">סידורי הושבה</label>
             </div>
 
-            <button class="btn" type="submit" id="go">שמרו לי מקום</button>
-            <div class="msg" id="msg" role="alert"></div>
-            <p class="fine">נשתמש בפרטים רק כדי לעדכן אתכם על הפתיחה.</p>
+            <button class="btn" type="button" id="go2">שליחה</button>
+            <button class="skip" type="button" id="skip">דלגו</button>
           </div>
+
           <div class="done" id="done">
             <div style="font-size:44px">🎉</div>
             <div class="big">שמרנו לכם מקום!</div>
-            <p>נשלח לכם הודעה בוואטסאפ כשנפתח. ומזל טוב!</p>
+            <p>נשלח לכם קישור בוואטסאפ בקרוב. ומזל טוב!</p>
           </div>
         </form>
       </div>
@@ -361,7 +375,7 @@ footer{padding:34px 0 96px;text-align:center;color:var(--muted);font-size:14px;b
 </main>
 
 <footer>נבנה באהבה בישראל 💍</footer>
-<div class="sticky" id="sticky"><a class="btn" href="#join" data-ev="cta_sticky">אני רוצה גישה מוקדמת</a></div>
+<div class="sticky" id="sticky"><a class="btn" href="#f" data-ev="cta_sticky">נסו שבועיים בחינם</a></div>
 
 <script>
 (function(){
@@ -379,23 +393,37 @@ footer{padding:34px 0 96px;text-align:center;color:var(--muted);font-size:14px;b
   function onScroll(){ var y = window.scrollY, h = hero.offsetHeight, j = join.getBoundingClientRect().top; sticky.classList.toggle('show', y > h*0.8 && j > window.innerHeight*0.6); }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
+  // מדידה: האם הגיעו לטופס, והאם התחילו למלא
   var f = document.getElementById('f'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  var sent = {}; function once(ev){ if(!sent[ev]){ sent[ev]=1; ping(ev); } }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(es, o){ es.forEach(function(e){ if(e.isIntersecting){ once('form_seen'); o.disconnect(); } }); }, {threshold:.4}).observe(f);
+  f.addEventListener('focusin', function(){ once('form_start'); });
+
   function err(t){ msg.textContent = t; msg.className = 'msg err'; }
+  function post(o){ return fetch(API, { method:'POST', body: JSON.stringify(o) }).then(function(r){ return r.json(); }); }
+  var who = null;
   f.addEventListener('submit', function(e){
     e.preventDefault(); msg.className = 'msg';
-    var nameEl=document.getElementById('name'), phoneEl=document.getElementById('phone'), whenEl=document.getElementById('when');
-    var name = nameEl.value.trim(), phone = phoneEl.value.trim(), when = whenEl.value;
+    var nameEl=document.getElementById('name'), phoneEl=document.getElementById('phone');
+    var name = nameEl.value.trim(), phone = phoneEl.value.trim();
     if (!name) return err('מה השם?'), nameEl.focus();
     if (phone.replace(/\D/g,'').length < 9) return err('צריך מספר טלפון תקין'), phoneEl.focus();
-    if (!when) return err('מתי החתונה? (אפשר "עוד לא קבענו")'), whenEl.focus();
     if (!API) return err('הטופס עוד לא מחובר לשרת. זו גרסת תצוגה.');
-    var pains = [].map.call(document.querySelectorAll('#pains input:checked'), function(i){ return i.value; }).join(', ');
     go.disabled = true; go.textContent = 'שולח...';
-    fetch(API, { method:'POST', body: JSON.stringify({ action:'signup', name:name, phone:phone, when:when, guests:document.getElementById('guests').value, pains:pains, src:src, vid:vid }) })
-      .then(function(r){ return r.json(); })
-      .then(function(r){ if (!r.ok) throw 0; document.getElementById('formBody').style.display='none'; document.getElementById('done').style.display='block'; sticky.remove(); })
+    who = { name:name, phone:phone };
+    post({ action:'signup', name:name, phone:phone, src:src, vid:vid })
+      .then(function(r){ if (!r.ok) throw 0; document.getElementById('formBody').style.display='none'; document.getElementById('more').hidden=false; sticky.remove(); f.scrollIntoView({block:'start'}); })
       .catch(function(){ go.disabled = false; go.textContent = 'שמרו לי מקום'; err('משהו השתבש. נסו שוב בעוד רגע.'); });
   });
+  function finish(){ document.getElementById('more').hidden=true; document.getElementById('done').style.display='block'; }
+  // שאלות ההמשך נשמרות כשורה נוספת עם אותו שם וטלפון, מסומנת "פרטים נוספים"
+  document.getElementById('go2').addEventListener('click', function(){
+    var when=document.getElementById('when').value, guests=document.getElementById('guests').value;
+    var pains = [].map.call(document.querySelectorAll('#pains input:checked'), function(i){ return i.value; }).join(', ');
+    if (who && (when || guests || pains)) post({ action:'signup', name:who.name, phone:who.phone, when:when, guests:guests, pains:pains, pay:'פרטים נוספים', src:src, vid:vid }).catch(function(){});
+    finish();
+  });
+  document.getElementById('skip').addEventListener('click', finish);
 })();
 </script>
 </body>
